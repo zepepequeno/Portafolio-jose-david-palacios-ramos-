@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marcador de Tenis</title>
+    <!-- Bootstrap 5 CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Animate.css CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <!-- Estilos personalizados en tema verde neón -->
+    <style>
+      body {
+        background-color: #0b0f0c;
+        color: #ffffff;
+      }
+      .titulo-neon {
+        color: #00ff38;
+        text-shadow: 0 0 15px rgba(0, 255, 56, 0.7);
+        font-weight: 900;
+        letter-spacing: 1px;
+      }
+      .card-neon {
+        background-color: #121914;
+        border: 2px solid #00ff38;
+        box-shadow: 0 0 18px rgba(0, 255, 56, 0.2);
+      }
+      .btn-neon {
+        background-color: #00ff38;
+        color: #0b0f0c;
+        font-weight: 800;
+        border: none;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      .btn-neon:hover {
+        background-color: #2aff5b;
+        color: #0b0f0c;
+        transform: scale(1.05);
+        box-shadow: 0 0 18px rgba(0, 255, 56, 0.8);
+      }
+      .texto-neon {
+        color: #00ff38 !important;
+        text-shadow: 0 0 10px rgba(0, 255, 56, 0.5);
+      }
+      .tabla-neon {
+        --bs-table-bg: #121914;
+        --bs-table-color: #ffffff;
+        --bs-table-border-color: #00ff38;
+      }
+      .tabla-neon thead th {
+        background-color: #00ff38 !important;
+        color: #0b0f0c !important;
+        border-color: #00ff38 !important;
+      }
+      .tabla-neon tbody td {
+        background-color: #121914 !important;
+        color: #ffffff !important;
+        border-color: #00ff38 !important;
+      }
+      .tabla-neon tbody td.texto-neon {
+        color: #00ff38 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container py-4" style="max-width: 750px">
+      <h1
+        class="text-center mb-4 titulo-neon animate__animated animate__jackInTheBox"
+      >
+        Marcador de Tenis
+      </h1>
+
+      <!-- 1. SECCIÓN: Nombres de los jugadores -->
+      <div class="card card-neon mb-4 animate__animated animate__fadeInLeft">
+        <div class="card-body">
+          <h5 class="card-title texto-neon">Configurar Jugadores</h5>
+          <div class="row g-2">
+            <div class="col-md-5">
+              <input
+                type="text"
+                id="input-j1"
+                class="form-control bg-dark text-white border-success"
+                placeholder="Nombre Jugador 1"
+              />
+            </div>
+            <div class="col-md-5">
+              <input
+                type="text"
+                id="input-j2"
+                class="form-control bg-dark text-white border-success"
+                placeholder="Nombre Jugador 2"
+              />
+            </div>
+            <div class="col-md-2 d-grid">
+              <button id="btn-nombres" class="btn btn-neon">Guardar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. SECCIÓN: Tablero del marcador -->
+      <div class="card card-neon mb-4 animate__animated animate__fadeInRight">
+        <div class="card-body">
+          <table
+            class="table table-bordered text-center align-middle mb-0 tabla-neon"
+          >
+            <thead>
+              <tr>
+                <th class="text-start">Jugador</th>
+                <th>Sets</th>
+                <th>Games</th>
+                <th>Puntos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Fila Jugador 1 -->
+              <tr>
+                <td class="text-start fw-bold" id="nombre-j1">Jugador 1</td>
+                <td class="fs-4" id="sets-j1">0</td>
+                <td class="fs-4" id="games-j1">0</td>
+                <td class="fs-2 fw-bold texto-neon" id="puntos-j1">0</td>
+              </tr>
+              <!-- Fila Jugador 2 -->
+              <tr>
+                <td class="text-start fw-bold" id="nombre-j2">Jugador 2</td>
+                <td class="fs-4" id="sets-j2">0</td>
+                <td class="fs-4" id="games-j2">0</td>
+                <td class="fs-2 fw-bold texto-neon" id="puntos-j2">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. SECCIÓN: Preguntar quién marcó y controles -->
+      <div class="card card-neon animate__animated animate__fadeInUp">
+        <div class="card-body text-center">
+          <h5 class="mb-3 text-white">¿Quién marcó el punto?</h5>
+          <div class="d-flex justify-content-center gap-3 mb-3">
+            <button id="btn-punto-j1" class="btn btn-neon btn-lg">
+              Punto Jugador 1
+            </button>
+            <button id="btn-punto-j2" class="btn btn-neon btn-lg">
+              Punto Jugador 2
+            </button>
+          </div>
+
+          <!-- Mensaje dinámico con animación -->
+          <p
+            id="mensaje-estado"
+            class="fw-bold texto-neon fs-5 mb-3 animate__animated animate__fadeIn"
+          >
+            Partido en curso...
+          </p>
+
+          <button id="btn-reiniciar" class="btn btn-outline-light btn-sm">
+            Reiniciar Partido
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enlace al archivo JavaScript -->
+    <script src="app.js"></script>
+  </body>
+</html>
