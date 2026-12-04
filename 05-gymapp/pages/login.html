@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GymApp — Iniciar sesión</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>Iniciar sesión</h1>
+        <p class="member-meta">Acceso al panel de socios de GymApp</p>
+
+        <form id="login-form" class="form-grid" style="margin-top: 1rem">
+          <div class="field">
+            <label for="username">Usuario</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Ingresa tu usuario"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="password">Contraseña</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Ingresa tu contraseña"
+              required
+            />
+          </div>
+
+          <div class="field" style="align-self: end">
+            <button type="submit">Entrar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

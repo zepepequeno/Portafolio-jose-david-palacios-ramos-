@@ -1,0 +1,11 @@
+{
+  "name": "gymapp",
+  "version": "1.0.0",
+  "description": "Gestión de socios y créditos de gimnasio con JSON Server y módulos ES",
+  "scripts": {
+    "api": "json-server --watch db.json --port 3000"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}

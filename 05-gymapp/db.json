@@ -1,0 +1,11 @@
+{
+  "members": [
+    {
+      "id": "1",
+      "name": "Ana Ruiz",
+      "document": "1020456789",
+      "birthDate": "1998-05-14",
+      "plan": "Mensualidad"
+    }
+  ]
+}

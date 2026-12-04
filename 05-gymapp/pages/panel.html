@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GymApp — Panel de socios</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar card">
+        <div>
+          <h1>Panel de Socios — GymApp</h1>
+          <p class="member-meta">Inscripción, consulta y gestión de socios</p>
+        </div>
+        <button type="button" id="logout-btn" class="btn-secondary">
+          Cerrar sesión
+        </button>
+      </header>
+
+      <section class="card">
+        <h2>Inscribir nuevo socio</h2>
+        <form
+          id="member-form"
+          class="form-grid"
+          style="margin-top: 1rem"
+          novalidate
+        >
+          <div class="field">
+            <label for="name">Nombre completo</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Ej. Ana Ruiz"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="document">Documento (6 a 10 dígitos)</label>
+            <input
+              type="text"
+              id="document"
+              name="document"
+              placeholder="Ej. 1020456789"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="birthDate">Fecha de nacimiento</label>
+            <input type="date" id="birthDate" name="birthDate" required />
+          </div>
+
+          <div class="field">
+            <label for="plan">Plan</label>
+            <select id="plan" name="plan" required>
+              <option value="">Selecciona un plan</option>
+              <option value="Mensualidad">Mensualidad</option>
+              <option value="Trimestral">Trimestral</option>
+              <option value="Anual">Anual</option>
+            </select>
+          </div>
+
+          <div class="field" style="align-self: end">
+            <button type="submit" id="submit-btn">Inscribir</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Socios registrados</h2>
+        <p id="status-message" class="status-msg"></p>
+        <ul id="members-list" class="members-list"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="../js/panel.js"></script>
+  </body>
+</html>
