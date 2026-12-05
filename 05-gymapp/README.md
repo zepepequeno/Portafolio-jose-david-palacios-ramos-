@@ -19,3 +19,8 @@ Aplicación web para la gestión de socios de gimnasio desarrollada con HTML, CS
    ```bash
    npm install
    ```
+## Evidencias
+
+- ![Panel de socios](./evidencias/01-panel-socios.png)
+- ![Validaciones y alertas](./evidencias/02-validacion-sweetalert.png)
+- ![API JSON Server](./evidencias/03-api-corriendo.png)
